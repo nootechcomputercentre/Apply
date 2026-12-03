@@ -1851,3 +1851,33 @@ textarea:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
+
+/* BRAND LOGO - TRANSPARENT BACKGROUND */
+
+.brand-icon {
+    width: 70px;
+    height: 70px;
+    flex: 0 0 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    overflow: hidden;
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}

@@ -1694,3 +1694,72 @@ body{color:var(--text);background:radial-gradient(ellipse at 12% 8%,rgba(34,211,
         padding: 22px 17px;
     }
 }
+
+
+/* =====================================================
+   NOOTECH ENQUIRY PORTAL
+   FORM FIELD TRANSPARENT BACKGROUND FIX
+   ===================================================== */
+
+/* All form fields - normal state */
+input,
+select,
+textarea {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #00d9ff !important;
+}
+
+/* Focused fields - while entering data */
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 217, 255, 0.25);
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+    color: #9db4d0 !important;
+    -webkit-text-fill-color: #9db4d0 !important;
+    opacity: 1;
+}
+
+/* Dropdown options */
+select option {
+    background-color: #101d36 !important;
+    color: #ffffff !important;
+}
+
+/* Chrome autofill background correction */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #00d9ff !important;
+    transition: background-color 999999s ease-in-out 0s;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-color: transparent !important;
+}
+
+/* Keep disabled fields readable */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   END OF FORM FIELD FIX
+   ===================================================== */
+

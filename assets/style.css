@@ -246,7 +246,9 @@ body {
 
     letter-spacing: -1px;
 }
-
+/* =====================================================
+   BRAND DETAILS
+===================================================== */
 
 .brand-text h1 {
 
@@ -276,6 +278,25 @@ body {
 
     letter-spacing: 1.2px;
 }
+
+.brand-heading h2 {
+
+    font-size: 20px;
+
+    line-height: 1.1;
+
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+}
+.brand-heading h2 span {
+
+    color: #67e6f9;
+}
+
+
+
+
 
 
 /* =====================================================

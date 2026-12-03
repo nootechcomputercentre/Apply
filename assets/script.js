@@ -1,5 +1,5 @@
 /* =========================================================
-   Nootech Computer Centre Enquiry Form
+  Nootech Computer Centre Enquiry Form
    DIRECT SUBMISSION CONTROLLER
    ========================================================= */
 
@@ -60,6 +60,18 @@ function initializeEnquiryForm() {
 
     const mobileInput =
         document.getElementById("mobile");
+
+    const alternateMobileInput =
+        document.getElementById("alternateMobile");
+
+    const aadhaarInput =
+        document.getElementById("aadhaarNo");
+
+    const passportPhotoInput =
+        document.getElementById("passportPhoto");
+
+    const signatureInput =
+        document.getElementById("signatureFile");
 
 
     /* =====================================================
@@ -214,173 +226,6 @@ function initializeEnquiryForm() {
 
 
     /* =====================================================
-       ADD / UPDATE HIDDEN FIELD
-       ===================================================== */
-
-    function addHiddenField(
-        name,
-        value
-    ) {
-
-        /*
-         * Remove duplicate hidden fields with the
-         * same name.
-         *
-         * This is especially important for batchType.
-         */
-
-        const existingInputs =
-            enquiryForm.querySelectorAll(
-                'input[type="hidden"][name="' +
-                name +
-                '"]'
-            );
-
-
-        let input = null;
-
-
-        if (existingInputs.length > 0) {
-
-            input =
-                existingInputs[0];
-
-
-            for (
-                let i = 1;
-                i < existingInputs.length;
-                i++
-            ) {
-
-                existingInputs[i].remove();
-            }
-
-        }
-
-        else {
-
-            input =
-                document.createElement(
-                    "input"
-                );
-
-
-            input.type =
-                "hidden";
-
-
-            input.name =
-                name;
-
-
-            enquiryForm.appendChild(
-                input
-            );
-        }
-
-
-        input.value =
-            value === null ||
-            value === undefined
-                ? ""
-                : String(value);
-    }
-
-
-    /* =====================================================
-       GET BATCH TYPE VALUE
-       ===================================================== */
-
-    function getBatchTypeValue() {
-
-        let value = "";
-
-
-        /*
-         * OPTION 1
-         * Current field:
-         *
-         * name="batchType"
-         */
-
-        const checkedBatchType =
-            document.querySelector(
-                'input[name="batchType"]:checked'
-            );
-
-
-        if (checkedBatchType) {
-
-            value =
-                String(
-                    checkedBatchType.value || ""
-                ).trim();
-        }
-
-
-        /*
-         * OPTION 2
-         * Old field:
-         *
-         * name="trainingType"
-         *
-         * This keeps compatibility with your
-         * previous HTML.
-         */
-
-        if (!value) {
-
-            const checkedTrainingType =
-                document.querySelector(
-                    'input[name="trainingType"]:checked'
-                );
-
-
-            if (checkedTrainingType) {
-
-                value =
-                    String(
-                        checkedTrainingType.value || ""
-                    ).trim();
-            }
-        }
-
-
-        /*
-         * OPTION 3
-         *
-         * select/input with:
-         *
-         * id="batchType"
-         */
-
-        if (!value) {
-
-            const batchTypeElement =
-                document.getElementById(
-                    "batchType"
-                );
-
-
-            if (
-                batchTypeElement &&
-                typeof batchTypeElement.value !==
-                    "undefined"
-            ) {
-
-                value =
-                    String(
-                        batchTypeElement.value || ""
-                    ).trim();
-            }
-        }
-
-
-        return value;
-    }
-
-
-    /* =====================================================
        FORM VALIDATION
        ===================================================== */
 
@@ -495,6 +340,50 @@ function initializeEnquiryForm() {
 
 
         /* -------------------------------------------------
+           AADHAAR NUMBER (OPTIONAL)
+           ------------------------------------------------- */
+
+        const aadhaarNo =
+            document.getElementById("aadhaarNo");
+
+        if (
+            aadhaarNo &&
+            aadhaarNo.value.trim() &&
+            !/^\d{12}$/.test(aadhaarNo.value.trim())
+        ) {
+
+            showError(
+                "aadhaarNo",
+                "Enter a valid 12-digit Aadhaar number."
+            );
+
+            valid = false;
+        }
+
+
+        /* -------------------------------------------------
+           ALTERNATE MOBILE NUMBER (OPTIONAL)
+           ------------------------------------------------- */
+
+        const alternateMobile =
+            document.getElementById("alternateMobile");
+
+        if (
+            alternateMobile &&
+            alternateMobile.value.trim() &&
+            !/^[6-9]\d{9}$/.test(alternateMobile.value.trim())
+        ) {
+
+            showError(
+                "alternateMobile",
+                "Enter a valid 10-digit alternate mobile number."
+            );
+
+            valid = false;
+        }
+
+
+        /* -------------------------------------------------
            EMAIL
            ------------------------------------------------- */
 
@@ -549,26 +438,15 @@ function initializeEnquiryForm() {
 
         /* -------------------------------------------------
            BATCH TYPE
-           -------------------------------------------------
-           
-           IMPORTANT:
-           Apps Script expects:
-           
-           batchType
-           
-           This supports:
-           
-           1. name="batchType"
-           2. name="trainingType"
-           3. id="batchType"
-           
            ------------------------------------------------- */
 
-        const batchTypeValue =
-            getBatchTypeValue();
+        const batchType =
+            document.querySelector(
+                'input[name="batchType"]:checked'
+            );
 
 
-        if (!batchTypeValue) {
+        if (!batchType) {
 
             const error =
                 document.getElementById(
@@ -579,33 +457,98 @@ function initializeEnquiryForm() {
             if (error) {
 
                 error.textContent =
-                    "Please select a Batch Type.";
+                    "Please select a Batch type.";
             }
 
 
             valid = false;
-
         }
 
-        else {
 
-            /*
-             * THIS IS THE CRITICAL FIX.
-             *
-             * Regardless of what the visible HTML
-             * field is called, Apps Script will receive:
-             *
-             * batchType=<selected value>
-             */
+        /* -------------------------------------------------
+           LANGUAGE PREFERENCE
+           ------------------------------------------------- */
 
-            addHiddenField(
-                "batchType",
-                batchTypeValue
+        const languagePreference =
+            document.getElementById("languagePreference");
+
+        if (!languagePreference || !languagePreference.value) {
+
+            showError(
+                "languagePreference",
+                "Please select your language preference."
             );
+
+            valid = false;
+        }
+
+
+        /* -------------------------------------------------
+           HOW DID YOU HEAR ABOUT US?
+           ------------------------------------------------- */
+
+        const heardAboutUs =
+            document.getElementById("heardAboutUs");
+
+        if (!heardAboutUs || !heardAboutUs.value) {
+
+            showError(
+                "heardAboutUs",
+                "Please select how you heard about us."
+            );
+
+            valid = false;
         }
 
 
         return valid;
+    }
+
+
+    /* =====================================================
+       ADD / UPDATE HIDDEN FIELD
+       ===================================================== */
+
+    function addHiddenField(
+        name,
+        value
+    ) {
+
+        let input =
+            enquiryForm.querySelector(
+                'input[type="hidden"][name="' +
+                name +
+                '"]'
+            );
+
+
+        if (!input) {
+
+            input =
+                document.createElement(
+                    "input"
+                );
+
+
+            input.type =
+                "hidden";
+
+
+            input.name =
+                name;
+
+
+            enquiryForm.appendChild(
+                input
+            );
+        }
+
+
+        input.value =
+            value === null ||
+            value === undefined
+                ? ""
+                : String(value);
     }
 
 
@@ -663,17 +606,153 @@ function initializeEnquiryForm() {
 
 
     /* =====================================================
+       FILE UPLOAD HELPERS
+       Files are converted to Base64 hidden fields so the
+       existing direct Apps Script POST flow can be retained.
+       Apps Script must decode and save these fields.
+       ===================================================== */
+
+    const MAX_FILE_SIZE = 1024 * 1024;
+
+    function validateSelectedFile(input, errorId, labelId) {
+
+        const error = document.getElementById(errorId);
+        const label = document.getElementById(labelId);
+
+        if (error) {
+            error.textContent = "";
+        }
+
+        if (!input || !input.files || !input.files[0]) {
+            return true;
+        }
+
+        const file = input.files[0];
+        const allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(file.type)) {
+            if (error) {
+                error.textContent = "Only JPG, JPEG or PNG files are allowed.";
+            }
+            return false;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            if (error) {
+                error.textContent = "File size must not exceed 1 MB.";
+            }
+            return false;
+        }
+
+        if (label) {
+            label.textContent = file.name;
+        }
+
+        return true;
+    }
+
+
+    function fileToBase64(file) {
+
+        return new Promise(function (resolve, reject) {
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                const result = String(reader.result || "");
+                resolve(result.includes(",") ? result.split(",")[1] : result);
+            };
+
+            reader.onerror = function () {
+                reject(new Error("Unable to read selected file."));
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+    }
+
+
+    function setHiddenFieldValue(name, value) {
+
+        let input = enquiryForm.querySelector(
+            'input[type="hidden"][name="' + name + '"]'
+        );
+
+        if (!input) {
+            input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            enquiryForm.appendChild(input);
+        }
+
+        input.value = value || "";
+    }
+
+
+    if (passportPhotoInput) {
+
+        passportPhotoInput.addEventListener("change", function () {
+
+            validateSelectedFile(
+                passportPhotoInput,
+                "passportPhotoError",
+                "passportPhotoName"
+            );
+
+        });
+
+    }
+
+
+    if (signatureInput) {
+
+        signatureInput.addEventListener("change", function () {
+
+            validateSelectedFile(
+                signatureInput,
+                "signatureFileError",
+                "signatureFileName"
+            );
+
+        });
+
+    }
+
+
+    if (aadhaarInput) {
+
+        aadhaarInput.addEventListener("input", function () {
+
+            this.value = this.value.replace(/\D/g, "").slice(0, 12);
+
+        });
+
+    }
+
+
+    if (alternateMobileInput) {
+
+        alternateMobileInput.addEventListener("input", function () {
+
+            this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+        });
+
+    }
+
+
+    /* =====================================================
        FORM SUBMISSION
        ===================================================== */
 
     enquiryForm.addEventListener(
         "submit",
-        function (event) {
+        async function (event) {
 
             /*
-             * Stop normal submission temporarily.
-             *
-             * Validation is performed first.
+             * Prevent the default submission temporarily
+             * so validation can run first.
              */
 
             event.preventDefault();
@@ -704,6 +783,35 @@ function initializeEnquiryForm() {
 
 
             /* -------------------------------------------------
+               VALIDATE DOCUMENT UPLOADS
+               ------------------------------------------------- */
+
+            const photoValid = validateSelectedFile(
+                passportPhotoInput,
+                "passportPhotoError",
+                "passportPhotoName"
+            );
+
+            const signatureValid = validateSelectedFile(
+                signatureInput,
+                "signatureFileError",
+                "signatureFileName"
+            );
+
+            if (!photoValid || !signatureValid) {
+                const firstInvalidFile = !photoValid
+                    ? passportPhotoInput
+                    : signatureInput;
+
+                if (firstInvalidFile) {
+                    firstInvalidFile.focus();
+                }
+
+                return;
+            }
+
+
+            /* -------------------------------------------------
                CHECK APPS SCRIPT URL
                ------------------------------------------------- */
 
@@ -718,6 +826,74 @@ function initializeEnquiryForm() {
                     "The enquiry system is not configured correctly."
                 );
 
+
+                return;
+            }
+
+
+            /* -------------------------------------------------
+               ENCODE OPTIONAL DOCUMENTS FOR APPS SCRIPT
+               ------------------------------------------------- */
+
+            try {
+
+                const passportFile =
+                    passportPhotoInput && passportPhotoInput.files
+                        ? passportPhotoInput.files[0]
+                        : null;
+
+                const signatureFile =
+                    signatureInput && signatureInput.files
+                        ? signatureInput.files[0]
+                        : null;
+
+                const passportBase64 = passportFile
+                    ? await fileToBase64(passportFile)
+                    : "";
+
+                const signatureBase64 = signatureFile
+                    ? await fileToBase64(signatureFile)
+                    : "";
+
+                setHiddenFieldValue(
+                    "passportPhotoBase64",
+                    passportBase64
+                );
+
+                setHiddenFieldValue(
+                    "passportPhotoFileName",
+                    passportFile ? passportFile.name : ""
+                );
+
+                setHiddenFieldValue(
+                    "passportPhotoMimeType",
+                    passportFile ? passportFile.type : ""
+                );
+
+                setHiddenFieldValue(
+                    "signatureBase64",
+                    signatureBase64
+                );
+
+                setHiddenFieldValue(
+                    "signatureFileName",
+                    signatureFile ? signatureFile.name : ""
+                );
+
+                setHiddenFieldValue(
+                    "signatureMimeType",
+                    signatureFile ? signatureFile.type : ""
+                );
+
+            }
+
+            catch (fileError) {
+
+                console.error(fileError);
+
+                alert(
+                    "Unable to process the selected document. Please select the files again."
+                );
 
                 return;
             }
@@ -754,35 +930,15 @@ function initializeEnquiryForm() {
 
 
             /* -------------------------------------------------
-               FINAL BATCH TYPE CHECK
-               ------------------------------------------------- */
-
-            const finalBatchType =
-                enquiryForm.querySelector(
-                    'input[type="hidden"][name="batchType"]'
-                );
-
-
-            if (
-                !finalBatchType ||
-                !finalBatchType.value.trim()
-            ) {
-
-                setLoading(false);
-
-
-                alert(
-                    "Batch Type is required. Please select a Batch Type and try again."
-                );
-
-
-                return;
-            }
-
-
-            /* -------------------------------------------------
                DIRECT FORM SUBMISSION
                -------------------------------------------------
+
+               This is the important part.
+
+               The browser sends the form directly to
+               Google Apps Script.
+
+               There is:
 
                NO fetch()
                NO CORS
@@ -791,13 +947,9 @@ function initializeEnquiryForm() {
                NO postMessage()
                NO polling
 
-               The browser sends the form directly
-               to Google Apps Script.
-
-               Apps Script saves the enquiry and
-               returns the Thank You page containing
+               Apps Script will save the enquiry and
+               return the Thank You page containing
                the real Enquiry ID.
-
                ------------------------------------------------- */
 
             enquiryForm.method =
@@ -825,9 +977,11 @@ function initializeEnquiryForm() {
                NATIVE FORM SUBMISSION
                -------------------------------------------------
 
-               Calling the native prototype prevents
-               the submit event from firing again.
+               We intentionally call the native HTML
+               form submission method.
 
+               This prevents the submit event from
+               firing again.
                ------------------------------------------------- */
 
             HTMLFormElement
@@ -846,7 +1000,7 @@ function initializeEnquiryForm() {
        ===================================================== */
 
     console.log(
-        "Nootech Computer Centre Enquiry Form READY - DIRECT POST MODE"
+        "Nootech COmputer Centre Enquiry Form READY - DIRECT POST MODE"
     );
 }
 

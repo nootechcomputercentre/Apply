@@ -11,10 +11,10 @@
 
     <meta
         name="description"
-        content="Contact Nootech Computer Centre for online & offline computer Course  enquiries."
+        content="Contact NootechComputers for online & offline computer coaching and training enquiries."
     >
 
-    <title>NootechComputers | Course Enquiry</title>
+    <title>NootechComputers | Class Enquiry</title>
 
     <link
         rel="stylesheet"
@@ -283,7 +283,7 @@
 
                         <label for="mobile">
 
-                            Mobile Number
+                            WhatsApp Number
                             <span>*</span>
 
                         </label>
@@ -298,7 +298,7 @@
                                 type="tel"
                                 id="mobile"
                                 name="mobile"
-                                placeholder="Enter your mobile number"
+                                placeholder="Enter your WhatsApp number"
                                 inputmode="numeric"
                                 maxlength="10"
                                 autocomplete="tel"
@@ -308,7 +308,7 @@
                         </div>
 
                         <small class="field-hint">
-                            For future communication
+                            Enter your active WhatsApp number for future communication
                         </small>
 
                         <small
@@ -356,6 +356,199 @@
 
                     </div>
 
+
+                    <!-- Mother Name -->
+
+                    <div class="form-group">
+
+                        <label for="motherName">
+                            Mother Name
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">👩</span>
+                            <input
+                                type="text"
+                                id="motherName"
+                                name="motherName"
+                                placeholder="Enter mother's full name"
+                                maxlength="100"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- Aadhaar Number -->
+
+                    <div class="form-group">
+
+                        <label for="aadhaarNo">
+                            Aadhaar No.
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">🪪</span>
+                            <input
+                                type="text"
+                                id="aadhaarNo"
+                                name="aadhaarNo"
+                                placeholder="Enter 12-digit Aadhaar number"
+                                inputmode="numeric"
+                                maxlength="12"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <small class="error-message" id="aadhaarNoError"></small>
+
+                    </div>
+
+
+                    <!-- Alternate Mobile Number -->
+
+                    <div class="form-group">
+
+                        <label for="alternateMobile">
+                            Alternate Mobile No.
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">📞</span>
+                            <input
+                                type="tel"
+                                id="alternateMobile"
+                                name="alternateMobile"
+                                placeholder="Enter alternate mobile number"
+                                inputmode="numeric"
+                                maxlength="10"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <small class="error-message" id="alternateMobileError"></small>
+
+                    </div>
+
+
+                    <!-- Caste -->
+
+                    <div class="form-group">
+
+                        <label for="caste">
+                            Caste
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">📋</span>
+                            <select
+                                id="caste"
+                                name="caste"
+                            >
+                                <option value="">Select caste</option>
+                                <option value="General">General</option>
+                                <option value="OBC">OBC</option>
+                                <option value="SEBC">SEBC</option>
+                                <option value="SC">SC</option>
+                                <option value="ST">ST</option>
+                            </select>
+                            <span class="select-arrow">▼</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Current Profession -->
+
+                    <div class="form-group">
+
+                        <label for="currentProfession">
+                            Current Profession
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">💼</span>
+                            <select
+                                id="currentProfession"
+                                name="currentProfession"
+                            >
+                                <option value="">Select current profession</option>
+                                <option value="Student">Student</option>
+                                <option value="Govt. Employee">Govt. Employee</option>
+                                <option value="Private Employee">Private Employee</option>
+                                <option value="Job Aspirant">Job Aspirant</option>
+                                <option value="Retired Person">Retired Person</option>
+                                <option value="Self-Employed">Self-Employed</option>
+                                <option value="Business">Business</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="select-arrow">▼</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Recent Passport Photo -->
+
+                    <div class="form-group full-width">
+
+                        <label for="passportPhoto">
+                            Recent Passport Photo
+                            <span class="optional">Optional · JPG / PNG · Max 1 MB</span>
+                        </label>
+
+                        <div class="file-upload-wrapper">
+                            <span class="file-upload-icon">🖼️</span>
+                            <div class="file-upload-content">
+                                <strong>Upload Recent Passport Photo</strong>
+                                <small id="passportPhotoName">Choose a JPG or PNG image</small>
+                            </div>
+                            <input
+                                type="file"
+                                id="passportPhoto"
+                                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                                aria-label="Upload recent passport photo"
+                            >
+                        </div>
+
+                        <small class="error-message" id="passportPhotoError"></small>
+
+                    </div>
+
+
+                    <!-- Signature -->
+
+                    <div class="form-group full-width">
+
+                        <label for="signatureFile">
+                            Signature
+                            <span class="optional">Optional · JPG / PNG · Max 1 MB</span>
+                        </label>
+
+                        <div class="file-upload-wrapper">
+                            <span class="file-upload-icon">✍️</span>
+                            <div class="file-upload-content">
+                                <strong>Upload Signature</strong>
+                                <small id="signatureFileName">Choose a JPG or PNG image</small>
+                            </div>
+                            <input
+                                type="file"
+                                id="signatureFile"
+                                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                                aria-label="Upload signature"
+                            >
+                        </div>
+
+                        <small class="error-message" id="signatureFileError"></small>
+
+                    </div>
+
                 </div>
 
 
@@ -391,7 +584,7 @@
 
                     <div class="form-group full-width">
 
-                        <label for="courseEnquiryFor">
+                        <label for="classEnquiryFor">
 
                             Course Enquiry For
                             <span>*</span>
@@ -463,7 +656,7 @@
 
 
                 <!-- =========================================
-                   BATCH TYPE
+                     TRAINING TYPE
                 ========================================== -->
 
                 <div class="section-heading section-space">
@@ -492,7 +685,8 @@
 
                     <label
                         class="batch-option"
-                        for="Morning">
+                        for="Morning"
+                    >
 
                         <input
                             type="radio"
@@ -514,7 +708,7 @@
                                 </strong>
 
                                 <span>
-								</br>Before College Timing
+                                    Before College Timing
                                 </span>
 
                             </div>
@@ -551,7 +745,7 @@
                                 </strong>
 
                                 <span>
-								</br>After College Timing
+                                    After College Timing
                                 </span>
 
                             </div>
@@ -569,6 +763,101 @@
                     id="batchTypeError"
                 ></small>
 
+                <!-- =========================================
+                     ADDITIONAL PREFERENCES
+                ========================================== -->
+
+                <div class="section-heading section-space">
+
+                    <div class="section-number">
+                        04
+                    </div>
+
+                    <div>
+                        <h3>Additional Preferences</h3>
+                        <p>Select your preferred language and how you found us</p>
+                    </div>
+
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Language Preference -->
+
+                    <div class="form-group">
+
+                        <label for="languagePreference">
+                            👥 Language Preference
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">🌐</span>
+
+                            <select
+                                id="languagePreference"
+                                name="languagePreference"
+                                required
+                            >
+                                <option value="">Choose</option>
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Odia">Odia</option>
+                            </select>
+
+                            <span class="select-arrow">▼</span>
+
+                        </div>
+
+                        <small
+                            class="error-message"
+                            id="languagePreferenceError"
+                        ></small>
+
+                    </div>
+
+                    <!-- How did you hear about us? -->
+
+                    <div class="form-group">
+
+                        <label for="heardAboutUs">
+                            👥 How did you hear about us?
+                            <span>*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">📣</span>
+
+                            <select
+                                id="heardAboutUs"
+                                name="heardAboutUs"
+                                required
+                            >
+                                <option value="">Choose</option>
+                                <option value="From Our Official Website">🌐 From Our Official Website</option>
+                                <option value="Through Facebook Page">📘 Through Facebook Page</option>
+                                <option value="Through Instagram">📷 Through Instagram</option>
+                                <option value="Through Google Maps">📍 Through Google Maps</option>
+                                <option value="Referred by Friends">👥 Referred by Friends</option>
+                                <option value="Referred by Existing Students">🎓 Referred by Existing Students</option>
+                            </select>
+
+                            <span class="select-arrow">▼</span>
+
+                        </div>
+
+                        <small
+                            class="error-message"
+                            id="heardAboutUsError"
+                        ></small>
+
+                    </div>
+
+                </div>
+
+
 
                 <!-- =========================================
                      LOCATION
@@ -577,7 +866,7 @@
                 <div class="section-heading section-space">
 
                     <div class="section-number">
-                        04
+                        05
                     </div>
 
                     <div>
@@ -789,17 +1078,27 @@
 
             <footer class="form-footer">
 
-                <span>
-                    💻 Nootech Computer Centre
-                </span>
+                <div class="footer-brand">
+                    <span class="footer-brand-icon">NTC</span>
+                    <div class="footer-brand-copy">
+                        <strong>Nootech Computer Centre</strong>
+                        <span>Learn. Today. Lead.Tomorrow.</span>
+                    </div>
+                </div>
 
-                <span class="footer-divider">
-                    •
-                </span>
+                <div class="footer-links">
+                    <a
+                        href="https://nootechcomputercentre.github.io/main-site/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Nootech Computer Centre main website"
+                    >Visit Official Website ↗</a>
+                </div>
 
-                <span>
-                    Learn. Today. Lead.Tomorrow
-                </span>
+                <div class="footer-legal">
+                    <span>© 2026 Nootech Computer Centre. All Rights Reserved.</span>
+                    <span>Developed by <strong>Mr. SARBAJIT SENAPATI</strong></span>
+                </div>
 
             </footer>
 

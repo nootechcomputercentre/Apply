@@ -1761,41 +1761,93 @@ textarea:disabled {
 
 
 
-/* ==========================================
-   MAIN FORM CONTAINER - TRANSPARENT BACKGROUND
-   ========================================== */
-
-/* Main enquiry form wrapper */
-.form-container,
-.enquiry-container,
-.form-card,
-.main-form,
-form {
-    background-color: transparent !important;
-}
-
-/* Remove blue background from inner sections */
-.form-section,
-.form-content,
-.form-body {
-    background-color: transparent !important;
-}
-
-/* Remove unwanted blue overlays */
-.form-container::before,
-.form-container::after,
-.form-card::before,
-.form-card::after {
-    background: transparent !important;
-    opacity: 0 !important;
-}
-
-
-
-
-
-
 /* =====================================================
    END OF FORM FIELD FIX
    ===================================================== */
 
+/* =====================================================
+   FINAL VISUAL OVERRIDES — NOOTECH ENQUIRY PORTAL
+   Keep this section last so these targeted rules win.
+   ===================================================== */
+
+/* Brand/logo area: remove the gradient tile behind the logo. */
+.form-header .brand-icon {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    color: inherit;
+    overflow: visible;
+}
+
+/* If the brand mark is an image, show it cleanly without a tile. */
+.form-header .brand-icon img,
+.form-header .brand-icon picture,
+.form-header .brand-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Preserve readable transparent form fields in normal and focused states. */
+.input-wrapper input,
+.input-wrapper select,
+.textarea-wrapper textarea,
+input,
+select,
+textarea {
+    background-color: transparent !important;
+    color: #edf6ff !important;
+    -webkit-text-fill-color: #edf6ff !important;
+    caret-color: #22d3ee !important;
+}
+
+.input-wrapper:focus-within input,
+.input-wrapper:focus-within select,
+.textarea-wrapper:focus-within textarea,
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9db4d0 !important;
+    -webkit-text-fill-color: #9db4d0 !important;
+    opacity: 1;
+}
+
+select option {
+    background-color: #101d36;
+    color: #ffffff;
+}
+
+/* Prevent Chrome autofill from painting an opaque white field. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #22d3ee !important;
+    transition: background-color 999999s ease-in-out 0s;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-color: transparent !important;
+}
+
+/* Keep disabled controls distinguishable and readable. */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

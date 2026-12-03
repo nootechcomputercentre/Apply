@@ -1759,6 +1759,42 @@ textarea:disabled {
     cursor: not-allowed;
 }
 
+
+
+/* ==========================================
+   MAIN FORM CONTAINER - TRANSPARENT BACKGROUND
+   ========================================== */
+
+/* Main enquiry form wrapper */
+.form-container,
+.enquiry-container,
+.form-card,
+.main-form,
+form {
+    background-color: transparent !important;
+}
+
+/* Remove blue background from inner sections */
+.form-section,
+.form-content,
+.form-body {
+    background-color: transparent !important;
+}
+
+/* Remove unwanted blue overlays */
+.form-container::before,
+.form-container::after,
+.form-card::before,
+.form-card::after {
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+
+
+
+
+
 /* =====================================================
    END OF FORM FIELD FIX
    ===================================================== */

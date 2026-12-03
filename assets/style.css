@@ -215,6 +215,9 @@ body {
     color: white;
 }
 
+/* =====================================================
+   BRAND DETAILS
+===================================================== */
 
 .brand-icon {
 
@@ -246,9 +249,7 @@ body {
 
     letter-spacing: -1px;
 }
-/* =====================================================
-   BRAND DETAILS
-===================================================== */
+
 
 .brand-text h1 {
 
@@ -279,20 +280,41 @@ body {
     letter-spacing: 1.2px;
 }
 
-.brand-heading h2 {
 
-    font-size: 20px;
+/* =========================================
+   HEADER - NEW STUDENT ENTRY FORM
+   TWO-LINE TITLE
+   ========================================= */
 
-    line-height: 1.1;
+.header-form-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
 
+    margin-left: auto;
+    text-align: left;
+
+    color: #ffffff;
+    font-size: 25px;
     font-weight: 800;
-
-    letter-spacing: -0.6px;
+    line-height: 1.2;
+    white-space: nowrap;
 }
-.brand-heading h2 span {
 
-    color: #67e6f9;
+.header-form-title span:last-child {
+    color: #67e8f9;
 }
+
+/* Mobile adjustment */
+@media (max-width: 640px) {
+    .header-form-title {
+        font-size: 17px;
+        gap: 3px;
+    }
+}
+
 
 
 

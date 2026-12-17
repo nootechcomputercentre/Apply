@@ -14,7 +14,7 @@
         content="Contact NootechComputers for online & offline computer coaching and training enquiries."
     >
 
-    <title>New Student Apply|Nootech Portal</title>
+    <title>Newstudent Apply|Nootech Portal</title>
 
     <link
         rel="stylesheet"
@@ -78,7 +78,7 @@
 			
 				<div class="brand-heading">
 				 <span>New Student</span>
-					<span>Apply Form</span>
+					<span>Enquiry Form</span>
                 			</div>
             </header>
 
@@ -177,6 +177,73 @@
                             class="error-message"
                             id="studentNameError"
                         ></small>
+
+                    </div>
+
+
+                    <!-- Date of Birth (optional) -->
+
+                    <div class="form-group">
+
+                        <label for="dateOfBirth">
+                            Date of Birth
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">📅</span>
+                            <input
+                                type="date"
+                                id="dateOfBirth"
+                                name="dateOfBirth"
+                                autocomplete="bday"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- Gender (optional) -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">⚧</span>
+                            <select id="gender" name="gender">
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Marital Status (optional) -->
+
+                    <div class="form-group">
+
+                        <label for="maritalStatus">
+                            Marital Status
+                            <span class="optional">Optional</span>
+                        </label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">💍</span>
+                            <select id="maritalStatus" name="maritalStatus">
+                                <option value="">Select marital status</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Widow">Widow</option>
+                            </select>
+                        </div>
 
                     </div>
 
@@ -895,20 +962,18 @@
 
                     </label>
 
-                    <div class="input-wrapper">
+                    <div class="textarea-wrapper">
 
-                        <span class="input-icon">
-                            📍
-                        </span>
+                        <span class="input-icon">📍</span>
 
-                        <input
-                            type="text"
+                        <textarea
                             id="location"
                             name="location"
-                            placeholder="Enter your location"
-                            maxlength="200"
-                            autocomplete="address-level2"
-                        >
+                            placeholder="At/Po, Dist, Pin"
+                            maxlength="500"
+                            rows="3"
+                            autocomplete="street-address"
+                        ></textarea>
 
                     </div>
 
